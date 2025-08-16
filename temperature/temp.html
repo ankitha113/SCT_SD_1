@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #83a4d4, #b6fbff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .converter {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 300px;
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        select, input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #222;
+        }
+    </style>
+</head>
+<body>
+    <div class="converter">
+        <h2>🌡 Temperature Converter</h2>
+        
+        <!-- Temperature input -->
+        <input type="number" id="tempInput" placeholder="Enter temperature">
+        
+        <!-- From dropdown -->
+        <select id="fromUnit" onchange="updateToOptions()">
+            <option value="" disabled selected>From Scale</option>
+            <option value="C">Celsius</option>
+            <option value="F">Fahrenheit</option>
+            <option value="K">Kelvin</option>
+        </select>
+        
+        <!-- To dropdown -->
+        <select id="toUnit">
+            <option value="" disabled selected>To Scale</option>
+            <option value="C">Celsius</option>
+            <option value="F">Fahrenheit</option>
+            <option value="K">Kelvin</option>
+        </select>
+        
+        <!-- Convert button -->
+        <button onclick="convertTemp()">Convert</button>
+        
+        <!-- Result display -->
+        <div class="result" id="result"></div>
+    </div>
+
+    <script>
+        // Disable same unit in "To" dropdown as selected in "From"
+        function updateToOptions() {
+            let fromValue = document.getElementById("fromUnit").value;
+            let toSelect = document.getElementById("toUnit");
+
+            for (let i = 0; i < toSelect.options.length; i++) {
+                let option = toSelect.options[i];
+                if (option.value === fromValue && option.value !== "") {
+                    option.disabled = true;
+                } else {
+                    option.disabled = false;
+                }
+            }
+            toSelect.value = ""; // Reset "To" selection
+        }
+
+        // Conversion logic
+        function convertTemp() {
+            let temp = parseFloat(document.getElementById('tempInput').value);
+            let from = document.getElementById('fromUnit').value;
+            let to = document.getElementById('toUnit').value;
+            let result;
+
+            if (isNaN(temp)) {
+                document.getElementById('result').innerText = "❌ Please enter a valid number.";
+                return;
+            }
+            if (from === "" || to === "") {
+                document.getElementById('result').innerText = "⚠ Please select both scales.";
+                return;
+            }
+
+            // Convert to Celsius first
+            if (from === "F") temp = (temp - 32) * 5/9;
+            else if (from === "K") temp = temp - 273.15;
+
+            // Convert from Celsius to target unit
+            if (to === "F") result = (temp * 9/5) + 32;
+            else if (to === "K") result = temp + 273.15;
+            else result = temp;
+
+            // Display result
+            document.getElementById('result').innerText = ${result.toFixed(2)} °${to};
+        }
+    </script>
+</body>
+</html>
